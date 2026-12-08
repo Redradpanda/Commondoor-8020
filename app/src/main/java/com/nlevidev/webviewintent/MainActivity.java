@@ -23,7 +23,51 @@ import java.util.Objects;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String[] blacklistAny = {};
+    private static final String[] blacklistAny = {
+        // Social media
+        "instagram.com",
+        "facebook.com",
+        "fb.com",
+        "fb.watch",
+        "threads.net",
+        "x.com",
+        "twitter.com",
+        "tiktok.com",
+        "snapchat.com",
+        "pinterest.com",
+        "tumblr.com",
+        "mastodon.social",
+        "bsky.app",
+        "bluesky.com",
+
+        // Video and streaming social platforms
+        "youtube.com",
+        "youtu.be",
+        "youtube-nocookie.com",
+        "twitch.tv",
+        "kick.com",
+        "newgrounds.com",
+        "bilibili.com",
+        "bilibili.tv",
+        "douyin.com",
+        
+        // Search engines
+        "google.com",
+        "bing.com",
+        "yahoo.com",
+        "duckduckgo.com",
+        "search.brave.com",
+        "yandex.com",
+        "yandex.ru",
+        "baidu.com",
+        "ecosia.org",
+        "startpage.com",
+        "qwant.com",
+        "searx.org",
+        "swisscows.com",
+        "ask.com",
+        "aol.com"
+        };
     private static final String[] blacklistPrefixes = {"","http://","https://","www.","http://www.","https://www."};
     private static final String[] blacklistStart = {};
     private static final String[] whitelistStart = {"google.com/url?q="};
