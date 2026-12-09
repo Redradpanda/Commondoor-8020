@@ -52,7 +52,6 @@ public class MainActivity extends AppCompatActivity {
         "douyin.com",
         
         // Search engines
-        "google.com",
         "bing.com",
         "yahoo.com",
         "duckduckgo.com",
