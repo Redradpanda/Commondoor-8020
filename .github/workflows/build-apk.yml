@@ -1,4 +1,3 @@
-
 name: Build Android APK
 
 on:
@@ -38,14 +37,35 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Rename APK with versionName
+        id: rename_apk
+        shell: bash
+        run: |
+          GRADLE_FILE="app/build.gradle"
+          [ -f "app/build.gradle.kts" ] && GRADLE_FILE="app/build.gradle.kts"
+
+          VERSION_NAME=$(grep -E 'versionName[[:space:]]*=|[[:space:]]*versionName[[:space:]]+"' "$GRADLE_FILE" \
+            | head -n 1 \
+            | sed -E 's/.*versionName[[:space:]]*=?[[:space:]]*"([^"]+)".*/\1/' \
+            | tr -c 'A-Za-z0-9._-' '_')
+
+          [ -z "$VERSION_NAME" ] && VERSION_NAME="unknown"
+
+          SRC_APK=$(find app/build/outputs/apk/debug -name "*.apk" | head -n 1)
+          OUT_APK="app/build/outputs/apk/debug/Commondoor-8020-v${VERSION_NAME}-debug.apk"
+          mv "$SRC_APK" "$OUT_APK"
+
+          echo "apk_path=$OUT_APK" >> "$GITHUB_OUTPUT"
+          echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Commondoor-APK
-          path: app/build/outputs/apk/debug/*.apk
+          name: Commondoor-8020-v${{ steps.rename_apk.outputs.version_name }}-debug
+          path: ${{ steps.rename_apk.outputs.apk_path }}
 
       - name: Attach APK to GitHub Release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/debug/*.apk
+          files: ${{ steps.rename_apk.outputs.apk_path }}
