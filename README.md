@@ -7,6 +7,5 @@ This is **not a real browser**.
 
 *I plan to improve the few issues this app has and small features that annoy me, in the future.
 ### Current Issues I hope to fix:
-- No file download
-- No file upload/camera use
+- Fix file download and upload/camera use
 - Translate page
