@@ -9,7 +9,4 @@ This is **not a real browser**.
 ### Current Issues I hope to fix:
 - No file download
 - No file upload/camera use
-- Better navigation (forwards/backwards)
-- Zoom/Zoomout, Desktop View
-- Better Error pages/Blocked site page
 - Translate page
